@@ -1,0 +1,7 @@
+Cluster,Interpretation,Description,Observations,Top_3_Crops,crop_richness,normalized_shannon_evenness,hhi_concentration,effective_number_of_crops,top_1_crop_share,top_3_crop_share
+0,Rice-dominant,Rice has a very large average area share; the cluster has relatively high crop concentration.,3325,"Rice, Maize, Rapeseed &Mustard",20.4217,0.3804,0.5487,3.3357,0.702,0.8815
+1,Mixed dryland-crop profile,"Bajra, wheat and rapeseed & mustard have substantial average shares, with a relatively balanced portfolio.",662,"Bajra, Wheat, Rapeseed &Mustard",22.565,0.5557,0.2625,5.8421,0.387,0.7553
+2,Wheat-rice oriented,Wheat and rice together account for a large share of the average crop portfolio.,3063,"Wheat, Rice, Maize",20.3314,0.4948,0.3325,4.491,0.4528,0.8541
+3,Relatively diversified mixed-crop,Several crops have meaningful shares; this cluster has the highest average richness and evenness among the six.,1550,"Jowar, Rice, Cotton(lint)",26.3065,0.6274,0.2207,8.1458,0.3575,0.6472
+4,Coconut-oriented,"Coconut is the leading crop by a wide margin, alongside several other horticultural and plantation crops.",340,"Coconut, Rice, Black pepper",14.7294,0.5194,0.3881,4.2099,0.5485,0.8371
+5,Soyabean-wheat oriented,"Soyabean and wheat lead the average profile, with gram also contributing a notable share.",865,"Soyabean, Wheat, Gram",25.3827,0.5644,0.2445,6.2385,0.3778,0.7393
