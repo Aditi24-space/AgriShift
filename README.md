@@ -2,88 +2,127 @@
 
 ### Agricultural Diversification & Crop Pattern Intelligence in India
 
-**SDG 2 – Zero Hunger**
+AgriShift is an interactive agricultural analytics project built with Python, Pandas, Scikit-learn, Plotly and Streamlit. It explores historical crop portfolios across Indian districts, discovers broad crop-pattern groups, analyses how those patterns changed over time, and provides a historical yield benchmark for a user-selected crop and cultivated area.
 
-AgriShift is a machine learning project that analyses agricultural diversification and crop-specialization patterns across Indian districts using historical crop production data.
+> **Scope note:** AgriShift is an exploratory decision-support and educational prototype. Its historical yield benchmark is not a weather-aware forecast, crop recommendation, or guarantee of future production.
 
-The project aims to discover how districts differ in their crop portfolios, identify districts with similar agricultural patterns, and analyse how these patterns change over time.
+## What the dashboard offers
 
-## Problem Statement
-
-Indian districts have different agricultural structures depending on the crops they cultivate and the area allocated to each crop. Understanding these differences can reveal patterns of agricultural specialization and diversification.
-
-AgriShift uses historical district-level crop data and machine learning to identify these patterns, group districts with similar agricultural characteristics, and detect significant changes in crop portfolios over time.
-
-## Aim
-
-To develop a machine learning-based analytical system that identifies and studies agricultural diversification and crop-specialization patterns across Indian districts.
-
-## Objectives
-
-1. Analyse historical crop production patterns across Indian districts.
-2. Measure crop diversification and concentration at the district level.
-3. Identify districts with similar agricultural crop portfolios using clustering.
-4. Detect significant changes in crop composition over time.
-5. Visualize the discovered agricultural patterns and present meaningful insights.
+- **Overview:** project scope, dataset coverage and crop-pattern summary.
+- **District Explorer:** filter historical district-year observations and inspect diversification indicators.
+- **Cluster Profiles:** explore six broad crop-portfolio patterns and their leading crops.
+- **Historical Trends:** compare cluster representation and diversification indicators over 1997–2014.
+- **Model Evaluation:** review K-Means model selection and the experimental production-regression results.
+- **Historical Yield Estimator:** enter state, district, crop, season and planned area to calculate a historical yield benchmark and a corresponding production reference range.
+- **Methodology & Data:** review the source, analysis choices and limitations.
 
 ## Dataset
 
-**Dataset:** District-wise, Season-wise Crop Production Statistics from 1997.
+**Source:** Government of India Open Government Data Platform, *District-wise, Season-wise Crop Production Statistics*.
 
-**Source:** Government of India – Open Government Data Platform.
+Dataset catalogue: https://www.data.gov.in/catalog/district-wise-season-wise-crop-production-statistics-0
 
-**Dataset resource:** https://data.gov.in/resource/district-wise-season-wise-crop-production-statistics-1997
-
-The downloaded dataset contains historical records from 1997 to 2015.
-
-### Dataset Columns
+The source records contain:
 
 | Column | Description |
 |---|---|
-| State_Name | State or Union Territory |
-| District_Name | District name |
-| Crop_Year | Year of crop production |
-| Season | Agricultural season |
-| Crop | Crop name |
-| Area | Area under cultivation |
-| Production | Recorded crop production |
+| `State_Name` | State or Union Territory |
+| `District_Name` | District |
+| `Crop_Year` | Crop year |
+| `Season` | Agricultural season |
+| `Crop` | Crop name |
+| `Area` | Reported cultivated area (hectares) |
+| `Production` | Reported production (catalogue unit: tonnes) |
 
-## Planned Methodology
+The downloaded source spans 1997–2015. The main clustering and historical comparison use 1997–2014 because the 2015 records have very limited national coverage. The supervised-regression experiment also uses 1997–2014.
 
-1. Data understanding and inspection
-2. Data cleaning and preprocessing
-3. Exploratory data analysis
-4. Feature engineering for crop diversification and specialization
-5. Agricultural portfolio analysis
-6. Unsupervised machine learning and clustering
-7. Analysis of unusual changes in crop patterns
-8. Model evaluation and interpretation
-9. Data visualization and final reporting
+## Methodology
 
-## Planned Technologies
+1. Inspect source structure, coverage, missing values and duplicate records.
+2. Clean text labels and validate numeric fields while preserving the original raw dataset.
+3. Engineer district-year crop-area shares and diversification indicators.
+4. Explore distributions, relationships and historical changes.
+5. Transform crop-share vectors using a square-root Hellinger transformation and apply K-Means clustering.
+6. Compare candidate cluster counts using inertia and silhouette scores; interpret the selected six broad profiles.
+7. Analyse yearly cluster representation, transitions and matched-district trends.
+8. Run an experimental crop-production regression comparison using a group-aware train-test split and regression metrics.
+9. Calculate a historical yield benchmark for dashboard inputs using reported production divided by reported area.
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Jupyter Notebook
+## Historical Yield Estimator: how to interpret it
 
-## Important Limitations
+The estimator uses the portfolio records generated by Notebook 03, with aggregate-total categories excluded and selected crop aliases standardised. It uses records from 1997–2014. For a selected crop and season, it first looks for enough matching records in the selected district. If there are fewer than three records, it falls back to state-level history and then India-wide history. It calculates the median historical yield (production divided by area) and the 25th–75th percentile reference range, then scales those values by the user's planned area.
 
-- The analysis is based on the available historical crop dataset.
-- The dataset does not contain weather, soil, irrigation, or market information.
-- The project will identify statistical patterns, not establish their causes.
-- It will not provide direct crop recommendations to farmers.
-- The completeness and quality of historical records will be checked during preprocessing.
+This is a historical reference calculation, not a trained future-yield prediction. The current dataset does not contain upcoming rainfall, temperature, soil condition, seed variety, irrigation, pest or crop-management inputs. Results should not be treated as agricultural advice or a guaranteed harvest estimate. Check local agronomic guidance before making cultivation decisions.
 
-## Project Status
+## Machine-learning evaluation notes
 
-**Status:** Initial setup
+The clustering experiment selected six clusters with a silhouette score of approximately 0.243 on the analysed sample. This indicates broad, moderately separated patterns rather than perfectly distinct groups.
 
-The dataset has been selected. Data preprocessing, feature engineering, machine learning and visualization will be developed progressively.
+The separate regression notebook compares a median baseline, Linear Regression and Random Forest Regression. In the reviewed run, Random Forest obtained a test R² of approximately 0.973, but this is **not 97.3% accuracy**. High-magnitude crop records (including Coconut records) have a strong effect on aggregate error metrics, and some crop-level percentage errors are high. The regression model is therefore presented as an experimental candidate, not as a validated forecasting service.
+
+## Run locally
+
+1. Clone or download the repository.
+2. Open a terminal in the project root.
+3. Install dependencies:
+
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+
+4. Start the dashboard:
+
+   ```bash
+   python -m streamlit run app.py
+   ```
+
+The dashboard expects the committed `data/processed`, `outputs/reports` and `models/model_metadata.json` files to remain in their project folders. In particular, `data/processed/crop_portfolio_records.csv` is required for the Historical Yield Estimator.
+
+## Deployment
+
+The app is structured for Streamlit Community Cloud deployment. Select this repository, choose the `main` branch and set `app.py` as the application file. Ensure the required project data, reports, metadata and `requirements.txt` are committed. Do not commit the large generated `models/agrishift_supervised_regression_candidates.joblib` bundle; it is not required by the dashboard's historical benchmark or clustering pages.
+
+## Repository structure
+
+```text
+AgriShift/
+├── app.py
+├── README.md
+├── requirements.txt
+├── .gitignore
+├── data/
+│   ├── raw/
+│   └── processed/
+├── models/
+│   ├── agrishift_kmeans.joblib
+│   ├── model_metadata.json
+│   └── agrishift_supervised_regression_metadata.json
+├── notebooks/
+│   ├── 01_Dataset_Understanding.ipynb
+│   ├── 02_Data_Cleaning.ipynb
+│   ├── 03_Feature_Engineering.ipynb
+│   ├── 04_Exploratory_Data_Analysis.ipynb
+│   ├── 05_District_Clustering.ipynb
+│   ├── 06_Temporal_Pattern_Analysis.ipynb
+│   ├── 07_Cluster_Interpretation.ipynb
+│   ├── 08_Deployment_Preparation.ipynb
+│   └── 09_Supervised_Learning.ipynb
+├── outputs/
+│   ├── figures/
+│   └── reports/
+└── src/
+    └── agrishift_predict.py
+```
+
+## Limitations
+
+- Historical coverage and district boundaries/labels may vary over time.
+- Crop area summed across seasons is gross reported crop area, not necessarily unique physical land area.
+- The cluster labels describe average patterns; they are not recommendations.
+- The historical yield benchmark does not include climate, soil or management factors.
+- The regression test split holds out state-district groups; it is not a future-year forecasting evaluation.
+- Source-level reporting conventions and unusually large crop-specific values should be checked before operational use.
 
 ---
 
-*AgriShift – Discovering agricultural diversity through data and machine learning.*
+*AgriShift — exploring agricultural diversity through data and machine learning.*
