@@ -1,0 +1,12 @@
+# AgriShift runtime and machine-learning dependencies
+streamlit
+pandas
+numpy
+scikit-learn
+joblib
+matplotlib
+seaborn
+plotly
+
+# Notebook support for local development
+ipykernel
