@@ -1,0 +1,49 @@
+{
+    "project": "AgriShift",
+    "experiment": "Crop Production Regression",
+    "problem_type": "Regression",
+    "target": "Production",
+    "target_unit_catalog_metadata": "Tonnes (verify crop-specific reporting conventions against source records)",
+    "input_features": [
+        "State_Name",
+        "Crop_Year",
+        "Season",
+        "Crop",
+        "Area_log1p"
+    ],
+    "categorical_features": [
+        "State_Name",
+        "Season",
+        "Crop"
+    ],
+    "numeric_features": [
+        "Crop_Year",
+        "Area_log1p"
+    ],
+    "target_transform_during_training": "log1p",
+    "prediction_inverse_transform": "expm1, clipped at zero",
+    "training_period": [
+        1997,
+        2014
+    ],
+    "split_method": "GroupShuffleSplit",
+    "test_size": 0.2,
+    "random_state": 42,
+    "group_key": "State_Name + District_Name",
+    "zero_production_policy": "Retained",
+    "models_saved": [
+        "Linear Regression (log target)",
+        "Random Forest Regression (log target)",
+        "Median Baseline"
+    ],
+    "evaluation_caution": "R2 is not classification accuracy; aggregate metrics can be dominated by high-magnitude crop records.",
+    "data_quality_caution": "Unusually large Coconut records are flagged for source-level review and are not removed automatically.",
+    "limitations": [
+        "This is crop-record-level production regression, not future-year forecasting.",
+        "The held-out test groups represent unseen state-district combinations.",
+        "Production values can have very different distributions across crop types.",
+        "The official catalogue describes production in tonnes; unusual crop-specific values should be checked against source reporting conventions.",
+        "Feature importance is not causal evidence.",
+        "One held-out split is an initial experiment; group-aware cross-validation and source-level data checks are still needed."
+    ]
+}

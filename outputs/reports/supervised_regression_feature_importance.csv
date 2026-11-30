@@ -1,0 +1,165 @@
+Feature,Importance
+numeric__Area_log1p,0.8041923329337669
+categorical__Crop_Sugarcane,0.04463967707434532
+categorical__Crop_Coconut,0.020056359310583523
+categorical__Crop_Rice,0.01769735770336945
+categorical__Crop_Potato,0.01690069241988775
+categorical__Crop_Onion,0.014759214323861214
+categorical__Crop_Banana,0.011775747023936654
+categorical__Crop_Sweet potato,0.006761832364822153
+numeric__Crop_Year,0.005466199589054976
+categorical__Crop_Wheat,0.0051208892789645
+categorical__Crop_Tapioca,0.004925383855203669
+categorical__Season_Whole Year,0.0034600347761815815
+categorical__Crop_Maize,0.003434067048725544
+categorical__Crop_Other Vegetables,0.003183255710086015
+categorical__State_Name_Karnataka,0.002662700561701812
+categorical__Crop_Sesamum,0.0024331639084494926
+categorical__Crop_Jute,0.0021945129450480962
+categorical__Crop_Dry ginger,0.0019564940249815056
+categorical__State_Name_Tamil Nadu,0.001782924043342995
+categorical__State_Name_Andhra Pradesh,0.0016180825130712323
+categorical__Crop_Mesta,0.0015506902102642767
+categorical__State_Name_Madhya Pradesh,0.0015185302891452027
+categorical__Crop_Garlic,0.0015063919540153113
+categorical__State_Name_Haryana,0.001443858916361496
+categorical__State_Name_Kerala,0.001370798502747611
+categorical__State_Name_Assam,0.0011429338113760968
+categorical__State_Name_Rajasthan,0.001090837688072351
+categorical__State_Name_Chhattisgarh,0.0009855363433817108
+categorical__Crop_Moong(Green Gram),0.0009631397834567913
+categorical__State_Name_West Bengal,0.000931413253220123
+categorical__State_Name_Uttar Pradesh,0.0009069076409826814
+categorical__Crop_Turmeric,0.0008806611143442626
+categorical__Crop_Papaya,0.000789619297115302
+categorical__Crop_Urad,0.000586209094870046
+categorical__State_Name_Punjab,0.0005728128732280942
+categorical__Crop_Barley,0.0004859947216588901
+categorical__Season_Summer,0.00046873113168487737
+categorical__Crop_Other Fresh Fruits,0.0004543359756720694
+categorical__State_Name_Jammu and Kashmir,0.00039391934850702506
+categorical__Season_Kharif,0.0003658162771457329
+categorical__State_Name_Meghalaya,0.0003473213342066297
+categorical__State_Name_Gujarat,0.00027196680171888557
+categorical__State_Name_Puducherry,0.0002650170916924515
+categorical__Crop_Brinjal,0.00024418015844583635
+categorical__State_Name_Himachal Pradesh,0.00022878321466992087
+categorical__State_Name_Odisha,0.00022839783470390468
+categorical__State_Name_Telangana,0.00022309573659433826
+categorical__State_Name_Bihar,0.0002210319981564179
+categorical__Crop_Tomato,0.00021289645513137694
+categorical__Crop_Cauliflower,0.00021161153469294018
+categorical__Season_Winter,0.00020670639434056587
+categorical__Season_Rabi,0.0002060509674993475
+categorical__Season_Autumn,0.00019237594406492587
+categorical__Crop_Bhindi,0.00019207502768840525
+categorical__Crop_Cotton(lint),0.00018843617078992316
+categorical__State_Name_Maharashtra,0.00018721252259905883
+categorical__State_Name_Mizoram,0.00017865489015869934
+categorical__Crop_Jack Fruit,0.00017035083596499497
+categorical__State_Name_Manipur,0.00016535969220885026
+categorical__State_Name_Goa,0.0001548051955359897
+categorical__State_Name_Arunachal Pradesh,0.00013391721482632939
+categorical__Crop_Sannhamp,0.00013232792673309468
+categorical__State_Name_Andaman and Nicobar Islands,0.00012829761286482024
+categorical__Crop_Pineapple,0.00010970105228159402
+categorical__Crop_Cardamom,0.0001021426036731924
+categorical__Crop_Guar seed,9.466028202362936e-05
+categorical__Crop_Dry chillies,9.339584529181251e-05
+categorical__Crop_Niger seed,8.522587883413486e-05
+categorical__Crop_Coriander,8.17977253222311e-05
+categorical__Crop_Black pepper,7.334970235489498e-05
+categorical__Crop_Small millets,7.008096742139797e-05
+categorical__Crop_Groundnut,6.869056227264318e-05
+categorical__Crop_Moth,6.840701907148721e-05
+categorical__Crop_Arecanut,6.80095154907826e-05
+categorical__Crop_Horse-gram,6.779860032311455e-05
+categorical__State_Name_Sikkim,6.668095501480929e-05
+categorical__Crop_Mango,6.60362067438305e-05
+categorical__State_Name_Nagaland,5.657142256757623e-05
+categorical__State_Name_Uttarakhand,4.306467420801354e-05
+categorical__State_Name_Jharkhand,4.054741285608068e-05
+categorical__Crop_Cashewnut,4.021239567565549e-05
+categorical__Crop_Grapes,3.905205682131501e-05
+categorical__Crop_Water Melon,3.7567869133187805e-05
+categorical__Crop_Pulses total,3.6888182421279434e-05
+categorical__Crop_Orange,3.513439481751077e-05
+categorical__Crop_Other Kharif pulses,3.3544593022726915e-05
+categorical__Crop_Jowar,3.288888913745588e-05
+categorical__Crop_Cabbage,3.099821672570751e-05
+categorical__Crop_Ginger,2.7211793027147796e-05
+categorical__Crop_Citrus Fruit,2.0561515095409277e-05
+categorical__Crop_Cucumber,2.02381429801174e-05
+categorical__Crop_Other Citrus Fruit,1.8840758007344002e-05
+categorical__Crop_Bajra,1.6879369191663683e-05
+categorical__Crop_Drum Stick,1.6702453241560108e-05
+categorical__Crop_Pome Fruit,1.6529246766296515e-05
+categorical__Crop_Bitter Gourd,1.622838252448504e-05
+categorical__Crop_Sunflower,1.4972648219594104e-05
+categorical__Crop_Rapeseed &Mustard,1.413335296307777e-05
+categorical__Crop_Tobacco,1.3169378701703262e-05
+categorical__Crop_Paddy,1.2580499842267348e-05
+categorical__State_Name_Dadra and Nagar Haveli,1.0914577169766615e-05
+categorical__Crop_Peas & beans (Pulses),1.0330986712615093e-05
+categorical__Crop_other misc. pulses,1.0286280175252837e-05
+categorical__Crop_Arhar/Tur,9.773999066998403e-06
+categorical__Crop_Lab-Lab,9.697570516468773e-06
+categorical__Crop_Gram,7.508027420541944e-06
+categorical__Crop_Snak Guard,6.924744088726261e-06
+categorical__Crop_Soyabean,6.74647164556087e-06
+categorical__Crop_Beans & Mutter(Vegetable),6.331926891247573e-06
+categorical__State_Name_Chandigarh,6.068801065221865e-06
+categorical__Crop_Pear,6.021412049151437e-06
+categorical__Crop_Linseed,5.76855612697405e-06
+categorical__Crop_Carrot,4.906138069017888e-06
+categorical__Crop_other oilseeds,4.271613284606762e-06
+categorical__Crop_Total foodgrain,3.463241659436678e-06
+categorical__Crop_Bottle Gourd,3.4322348141053347e-06
+categorical__Crop_Rubber,3.4271803632722334e-06
+categorical__Crop_Other  Rabi pulses,2.6421018541685704e-06
+categorical__Crop_Ragi,2.6395744372470884e-06
+categorical__State_Name_Tripura,2.36577367131426e-06
+categorical__Crop_Masoor,1.2641831796919948e-06
+categorical__Crop_Oilseeds total,1.1858156404507237e-06
+categorical__Crop_Castor seed,8.60331602730809e-07
+categorical__Crop_Pome Granet,4.2895198683875806e-07
+categorical__Crop_Khesari,3.6283345183575417e-07
+categorical__Crop_Cowpea(Lobia),2.9964598455436957e-07
+categorical__Crop_Lemon,1.9139494860921272e-07
+categorical__Crop_Atcanut (Raw),1.9019702869761828e-07
+categorical__Crop_Safflower,1.0873902420222071e-07
+categorical__Crop_Cashewnut Processed,1.01748201642902e-07
+categorical__Crop_Redish,4.601679239631855e-08
+categorical__Crop_Arcanut (Processed),1.2175087915081638e-08
+categorical__Crop_Litchi,0.0
+categorical__Crop_Lentil,0.0
+categorical__Crop_Korra,0.0
+categorical__Crop_Kapas,0.0
+categorical__Crop_Jute & mesta,0.0
+categorical__Crop_Jobster,0.0
+categorical__Crop_Cond-spcs other,0.0
+categorical__Crop_Coffee,0.0
+categorical__Crop_Colocosia,0.0
+categorical__Crop_Ber,0.0
+categorical__Crop_Bean,0.0
+categorical__Crop_Ash Gourd,0.0
+categorical__Crop_Apple,0.0
+categorical__Crop_Beet Root,0.0
+categorical__Crop_Blackgram,0.0
+categorical__Crop_Cashewnut Raw,0.0
+categorical__Crop_Rajmash Kholar,0.0
+categorical__Crop_Pump Kin,0.0
+categorical__Crop_Perilla,0.0
+categorical__Crop_Plums,0.0
+categorical__Crop_Peas  (vegetable),0.0
+categorical__Crop_Peach,0.0
+categorical__Crop_Other Cereals & Millets,0.0
+categorical__Crop_Sapota,0.0
+categorical__Crop_Ricebean (nagadal),0.0
+categorical__Crop_Ribed Guard,0.0
+categorical__Crop_Samai,0.0
+categorical__Crop_Tea,0.0
+categorical__Crop_Varagu,0.0
+categorical__Crop_Turnip,0.0
+categorical__Crop_other fibres,0.0
+categorical__Crop_Yam,0.0

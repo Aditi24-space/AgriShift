@@ -218,3 +218,5 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+/models/agrishift_supervised_regression_candidates.joblib
